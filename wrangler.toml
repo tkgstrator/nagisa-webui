@@ -105,6 +105,10 @@ workers_dev = false
 preview_urls = false
 routes = [{ pattern = "nagisa-staging.tkgstrator.work", custom_domain = true }]
 
+[env.staging.triggers]
+# staging では本番と同一の定期クロール・同期を走らせない (D1 Read / Queues / AWS Lambda の二重消費防止)
+crons = []
+
 [env.staging.vars]
 # 生ログタブが Workers Logs を $metadata.service で絞るのに使う (src/lib/observability.ts)。
 # CF_OBSERVABILITY_TOKEN は secret (CF_ACCOUNT_ID は秘匿情報ではないので vars)。
